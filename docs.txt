@@ -1,0 +1,9 @@
+O aplicativo não depende de um servidor externo pesadão; ele usa o AsyncStorage para gravar as informações direto na memória flash do dispositivo em formato JSON.
+
+° Linha de Leitura do banco (Ao abrir o App):
+    No useEffect da MainScreen. É disparada de forma assíncrona assim que a tela é montada, buscando a string do banco local e transformando-a de volta em objeto (JSON.parse).
+    
+    const dados = await storage.buscarHQs();
+
+° Linha de Escrita/Atualização da hq:
+    await storage.salvarHQs(listaAtualizada);
